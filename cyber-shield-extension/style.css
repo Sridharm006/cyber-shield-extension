@@ -1,0 +1,247 @@
+/* ===== GLOBAL ===== */
+body {
+  width: 420px;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #eef2f7, #d9e4f5);
+  color: #2c3e50;
+  transition: background 0.3s ease;
+}
+
+/* ===== DARK MODE ===== */
+.dark {
+  background: linear-gradient(135deg, #1e1e2f, #2c2c3e);
+  color: #ffffff;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.status {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  background: #1f2d3d;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  background: #2e3f55;
+}
+
+.tab.active {
+  background: #3498db;
+  font-weight: 600;
+}
+
+/* ===== CONTENT ===== */
+.tab-content {
+  display: none;
+  padding: 15px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  width: 100%;
+  padding: 9px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,114,255,0.4);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ===== INPUT ===== */
+input[type="text"],
+input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+  outline: none;
+}
+
+.dark input[type="text"],
+.dark input[type="file"] {
+  background: #2c2c3e;
+  color: white;
+  border: 1px solid #444;
+}
+
+/* ===== RESULT CARDS ===== */
+.card,
+.result-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.dark .card,
+.dark .result-card {
+  background: rgba(44,44,62,0.8);
+}
+
+/* ===== RISK BADGE ===== */
+.badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+}
+
+.safe { background: #2ecc71; }
+.warning { background: #f39c12; }
+.danger { background: #e74c3c; }
+
+/* ===== RISK LINE ===== */
+.risk-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== RISK METER ===== */
+.meter-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.4s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+#scoreText {
+  position: absolute;
+  font-size: 26px;
+  font-weight: 700;
+  color: #203a43;
+}
+
+.dark #scoreText {
+  color: #ffffff;
+}
+
+/* ===== LINKS LIST ===== */
+#linkList {
+  list-style: none;
+  padding: 0;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+#linkList li {
+  background: #ffffff;
+  padding: 6px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  word-break: break-all;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.dark #linkList li {
+  background: #3a3a55;
+}
+
+/* ===== HISTORY ===== */
+#historyList {
+  list-style: none;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#historyList li {
+  background: #ffffff;
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.dark #historyList li {
+  background: #3a3a55;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+#aiSummary {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f4f6f8;
+  font-size: 13px;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+}
+
+body.dark #aiSummary {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+

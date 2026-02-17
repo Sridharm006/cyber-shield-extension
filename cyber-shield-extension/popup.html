@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber Shield</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <h2>Cyber Shield</h2>
+  <span class="status">Protection Active</span>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="dashboard">Dashboard</div>
+  <div class="tab" data-tab="history">History</div>
+  <div class="tab" data-tab="settings">Settings</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="tab-content active">
+
+  <!-- Risk Meter -->
+  <div class="meter-card">
+    <svg width="120" height="120">
+      <circle class="progress-ring__circle"
+        stroke="#3498db"
+        stroke-width="8"
+        fill="transparent"
+        r="50"
+        cx="60"
+        cy="60"/>
+    </svg>
+    <div id="scoreText">0</div>
+  </div>
+
+  <!-- Manual URL Scan -->
+  <div class="card">
+    <input type="text" id="manualUrlInput"
+           placeholder="Paste URL to analyze manually">
+    <button id="analyzeUrlBtn">Analyze URL</button>
+  </div>
+
+  <!-- Scan Page -->
+  <button id="scanPageBtn">Scan Current Page</button>
+
+  <!-- Result -->
+  <div class="result-card">
+    <div class="risk-line">
+      <span>Risk Level:</span>
+      <span id="riskBadge" class="badge safe">Not Scanned</span>
+    </div>
+    <p id="summaryText">No analysis yet.</p>
+  </div>
+
+  <!-- Suspicious Links -->
+  <div class="result-card">
+    <h3>Suspicious Links</h3>
+    <ul id="linkList"></ul>
+  </div>
+
+  <!-- Deepfake Section -->
+  <div class="result-card">
+    <h3>Deepfake Video Scan</h3>
+    <input type="file" id="videoInput" accept="video/*">
+    <button id="analyzeVideoBtn">Analyze Video</button>
+    <p id="videoResult"></p>
+  </div>
+
+</div>
+
+<!-- HISTORY -->
+<div id="history" class="tab-content">
+  <button id="clearHistory">Clear History</button>
+  <button id="exportHistory">Export JSON</button>
+  <ul id="historyList"></ul>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="tab-content">
+  <label>
+    <input type="checkbox" id="darkModeToggle">
+    Enable Dark Mode
+  </label>
+  <br><br>
+  <label>
+    <input type="checkbox" id="autoScanToggle">
+    Enable Auto Scan
+  </label>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
