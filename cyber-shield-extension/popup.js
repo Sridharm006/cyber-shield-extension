@@ -1,5 +1,23 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+  /* ================= TAB SWITCH FIX ================= */
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+
+      document.querySelectorAll(".tab")
+        .forEach(t => t.classList.remove("active"));
+
+      document.querySelectorAll(".tab-content")
+        .forEach(c => c.classList.remove("active"));
+
+      tab.classList.add("active");
+
+      const target = document.getElementById(tab.dataset.tab);
+      if (target) target.classList.add("active");
+    });
+  });
+
   const scanBtn = document.getElementById("scanPageBtn");
   const riskBadge = document.getElementById("riskBadge");
   const summaryText = document.getElementById("summaryText");
@@ -53,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (i < text.length) {
         body.textContent += text.charAt(i);
         i++;
-        setTimeout(typeWriter, 10);
+        setTimeout(typeWriter, 8);
       }
     }
 
@@ -84,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (summaryText) {
       summaryText.textContent =
-        `Password Fields: ${data.passwordFields || 0}`;
+        `Security Score: ${score}/100 | Password Fields: ${data.passwordFields || 0}`;
     }
 
     const confidence = Math.min(95, 60 + Math.abs(50 - score));
@@ -108,29 +126,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* ================= SCAN CURRENT PAGE ================= */
 
-  if (scanBtn) {
-    scanBtn.addEventListener("click", () => {
+  function performScan() {
 
-      chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
+    chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
 
-        if (!tabs[0]) return;
+      if (!tabs[0]) return;
 
-        chrome.tabs.sendMessage(
-          tabs[0].id,
-          { action: "scanPage" },
-          response => {
+      chrome.tabs.sendMessage(
+        tabs[0].id,
+        { action: "scanPage" },
+        response => {
 
-            if (!response) {
-              alert("Refresh page and try again.");
-              return;
-            }
-
-            analyzePage(response);
+          if (chrome.runtime.lastError || !response) {
+            return;
           }
-        );
-      });
+
+          analyzePage(response);
+        }
+      );
     });
   }
+
+  if (scanBtn) {
+    scanBtn.addEventListener("click", performScan);
+  }
+
+  /* ================= AUTO SCAN ON POPUP OPEN ================= */
+
+  chrome.storage.local.get(["autoScan"], result => {
+
+    const enabled = result.autoScan !== false;
+
+    if (enabled && scanBtn) {
+      setTimeout(() => {
+        performScan();
+      }, 300);
+    }
+  });
 
   /* ================= HISTORY ================= */
 
@@ -139,6 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
     chrome.storage.local.get(["history"], result => {
 
       let history = result.history || [];
+
       history.unshift(url + " → " + risk);
 
       chrome.storage.local.set({ history }, loadHistory);
